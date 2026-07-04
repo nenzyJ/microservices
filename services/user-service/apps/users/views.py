@@ -5,19 +5,21 @@ from rest_framework.permissions import IsAuthenticated
 from .models import User, UserProfile
 from .serializers import UserSerializer, UserProfileSerializer, UserDetailSerializer, UserRegistrationSerializer
 
+
 class RegisterView(generics.CreateAPIView):
     queryset = User.objects.all()
     serializer_class = UserRegistrationSerializer
-    premission_classes = []
+    permission_classes = []  # No auth required for registration
+
 
 class ProfileView(generics.RetrieveUpdateAPIView):
-    
     serializer_class = UserProfileSerializer
     permission_classes = [IsAuthenticated]
 
     def get_object(self):
-       return self.requsest.user
-   
+        return self.request.user
+
+
 class ProfileUpdateView(generics.UpdateAPIView):
     serializer_class = UserProfileSerializer
     permission_classes = [IsAuthenticated]
@@ -25,4 +27,3 @@ class ProfileUpdateView(generics.UpdateAPIView):
     def get_object(self):
         profile, created = UserProfile.objects.get_or_create(user=self.request.user)
         return profile
-
